@@ -1,0 +1,135 @@
+{
+  "exp1_numerical_utilization": {
+    "RMSNorm": {
+      "dyn_range_log10": 7.94,
+      "std": 1.0,
+      "p99": 4.12,
+      "p01": 0.0101,
+      "max": 9.97,
+      "min": -9.571,
+      "unique_ratio": 0.07208,
+      "bf16_distinct_bins": 2502
+    },
+    "LayerNorm": {
+      "dyn_range_log10": 7.93,
+      "std": 1.0,
+      "p99": 4.4812,
+      "p01": 0.0044,
+      "max": 10.064,
+      "min": -10.166,
+      "unique_ratio": 0.07537,
+      "bf16_distinct_bins": 2590
+    },
+    "MA-RMSNorm (s=2)": {
+      "dyn_range_log10": 6.76,
+      "std": 2.0,
+      "p99": 8.2403,
+      "p01": 0.0202,
+      "max": 19.94,
+      "min": -19.142,
+      "unique_ratio": 0.07202,
+      "bf16_distinct_bins": 5003
+    },
+    "MA-RMSNorm (s=5)": {
+      "dyn_range_log10": 6.64,
+      "std": 5.0,
+      "p99": 20.6002,
+      "p01": 0.0504,
+      "max": 49.851,
+      "min": -47.855,
+      "unique_ratio": 0.07203,
+      "bf16_distinct_bins": 12507
+    }
+  },
+  "exp2_magnitude_mi": {
+    "linear_r2": {
+      "rmsnorm": 0.0037,
+      "ma_rmsnorm": 0.0038
+    },
+    "rf_r2_mean": {
+      "rmsnorm": -0.0151,
+      "ma_rmsnorm": -0.0166
+    },
+    "rf_r2_std": {
+      "rmsnorm": 0.0042,
+      "ma_rmsnorm": 0.0055
+    }
+  },
+  "exp3_entropy": {
+    "RMSNorm (s=1)": [
+      4.1585,
+      4.1585,
+      4.1585,
+      4.1585
+    ],
+    "MA (s=1.5)": [
+      4.1581,
+      4.1581,
+      4.1581,
+      4.1581
+    ],
+    "MA (s=2)": [
+      4.1575,
+      4.1575,
+      4.1575,
+      4.1575
+    ],
+    "MA (s=3)": [
+      4.1559,
+      4.1559,
+      4.1559,
+      4.1559
+    ],
+    "MA (s=5)": [
+      4.1505,
+      4.1505,
+      4.1505,
+      4.1505
+    ],
+    "MA (s=8)": [
+      4.1375,
+      4.1375,
+      4.1375,
+      4.1375
+    ]
+  },
+  "exp4_quantization": {
+    "RMSNorm": {
+      "FP32": 0.384,
+      "BF16": 0.391,
+      "FP16": 0.389,
+      "INT8": 0.381
+    },
+    "MA-RMSNorm": {
+      "FP32": 0.387,
+      "BF16": 0.389,
+      "FP16": 0.394,
+      "INT8": 0.381
+    }
+  },
+  "exp5_training": {
+    "RMSNorm (s=1)": {
+      "final": 339.46096664852104,
+      "best": 339.41492529620183
+    },
+    "MA-RMSNorm (s=2)": {
+      "final": 339.46096664852104,
+      "best": 339.41492529620183
+    },
+    "MA-RMSNorm (s=3)": {
+      "final": 339.46096664852104,
+      "best": 339.41492529620183
+    }
+  },
+  "exp6_ablation": {
+    "Full MA-RMSNorm (s=2, \u03b1=0.1)": 0.0038,
+    "Scale Only (s=2, \u03b1=0)": 0.0037,
+    "Mag Path Only (s=1, \u03b1=0.1)": 0.0037,
+    "Baseline RMSNorm (s=1, \u03b1=0)": 0.0037
+  },
+  "metadata": {
+    "time": 48.6,
+    "ts": "2026-07-28 07:06:01",
+    "numpy_version": "2.2.6"
+  }
+}
